@@ -1,0 +1,2 @@
+/** Runs before first paint: restores choices and decides whether to play the boot. */
+export const RESTORE = `try{var d=document.documentElement.dataset,l=localStorage;["theme","mode","sound"].forEach(function(k){var v=l.getItem("pri-"+k);if(v)d[k]=v});if(!sessionStorage.getItem("pri-booted")&&d.mode!=="recruiter"&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.boot="on";sessionStorage.setItem("pri-booted","1")}catch(e){}`;

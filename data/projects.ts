@@ -8,6 +8,10 @@ export type Project = {
   built: string[];
   problem: { title: string; note: string; text: string };
   repo?: string;
+  /** What goes in, what happens to it, what comes out. */
+  flow: [string, string][];
+  /** Section on the home page where it can be tried. */
+  demo?: string;
 };
 
 export const projects: Project[] = [
@@ -16,6 +20,13 @@ export const projects: Project[] = [
     title: "Fitness Companion",
     summary: "Records your workout, counts your reps and checks your form, all on your phone.",
     stack: ["React Native", "TypeScript", "ONNX Runtime", "MediaPipe Pose", "TFLite", "expo-sqlite", "Python", "Keras", "scikit-learn", "FFmpeg", "Gemini"],
+    demo: "/#demo",
+    flow: [
+      ["Video", "You record a set on your phone."],
+      ["Features", "Each frame becomes 78 pose features."],
+      ["Model", "A BiLSTM names the exercise, then a model for that exercise judges your form."],
+      ["Answer", "Reps counted and form checked, without a server."],
+    ],
     about:
       "A cross-platform mobile app that records your workout, classifies the exercise, counts reps, and tells you whether your form is safe, all running on your Android phone with no server needed. If you want more coaching, there is an optional Gemini mode. Built as a final-year capstone at NUS with a team of four.",
     role: "I owned the analytical engine and was responsible for integrating all four subsystems into a working product. My pipeline is the single service call that connects the vision models, the mobile UI, the database, and my own analysis code into one post-recording workflow.",
@@ -40,6 +51,12 @@ export const projects: Project[] = [
     repo: "https://github.com/pinkcar203/RecSys",
     summary: "Turns clicks, views and purchases into recommendations, then asks an LLM to re-rank them and say why.",
     stack: ["FastAPI", "Apache Kafka", "PostgreSQL", "Redis", "Groq", "llama-3.3-70b-versatile", "Docker", "Prometheus", "Grafana"],
+    flow: [
+      ["Events", "Clicks, views and purchases stream into Kafka."],
+      ["Scores", "A consumer adds them up into a weighted score per person and item."],
+      ["Model", "One LLM call re-orders the best matches."],
+      ["Answer", "Each pick arrives with a short “Recommended because”."],
+    ],
     about:
       "A backend that processes behavioural signals and serves real-time personalised recommendations: top-N retrieval from SQL over aggregated per-user scores, then LLM re-ranking with per-item explanations. Built to demonstrate event-driven architecture, Redis cache-aside, and a batched LLM refinement step like the re-ranking stage in RAG pipelines (not full vector or document retrieval).",
     built: [

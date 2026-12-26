@@ -149,10 +149,10 @@ export function RepCounter() {
           <li className="key-limit">Must cross both to count</li>
         </ul>
         <div className="actions">
-          <button type="button" className="button" onClick={() => (live.current.auto = REP_MS)}>Do a rep</button>
+          <button type="button" className="gel" onClick={() => (live.current.auto = REP_MS)}>Do a rep</button>
           <button
             type="button"
-            className="button quiet"
+            className="gel quiet"
             aria-pressed={shaky}
             onClick={() => {
               live.current.shaky = !shaky;
@@ -161,7 +161,7 @@ export function RepCounter() {
           >
             Shaky camera: {shaky ? "on" : "off"}
           </button>
-          <button type="button" className="button quiet" onClick={() => setView(start())}>Reset</button>
+          <button type="button" className="gel quiet" onClick={() => setView(start())}>Reset</button>
         </div>
       </div>
     </div>
