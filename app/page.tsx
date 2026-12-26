@@ -19,6 +19,7 @@ export default function Home() {
               <div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
+                {s.points && <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>}
               </div>
             </li>
           ))}

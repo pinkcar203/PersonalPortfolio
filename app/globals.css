@@ -82,8 +82,11 @@ kbd { font: 600 0.875rem var(--body); padding: 0 var(--space-1); border: 1.5px s
 
 /* Story */
 .story { margin-top: var(--space-5); }
-.story li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-1) var(--space-4); max-width: none; padding-block: var(--space-3); border-top: 1px solid var(--line); }
+.story > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-1) var(--space-4); max-width: none; padding-block: var(--space-3); border-top: 1px solid var(--line); }
 .story p { margin-top: 0.4rem; color: var(--soft); }
+.story ul { margin-top: var(--space-2); padding-left: 1.1rem; list-style: disc; }
+.story ul li + li { margin-top: var(--space-1); }
+.story ul li::marker { color: var(--accent); }
 .story .when { margin: 0; color: var(--accent); font-weight: 600; }
 .tools { padding-top: var(--space-4); border-top: 1px solid var(--line); }
 .tools dl { padding-top: var(--space-3); display: grid; gap: var(--space-2); }
@@ -176,7 +179,7 @@ kbd { font: 600 0.875rem var(--body); padding: 0 var(--space-1); border: 1.5px s
 @media (max-width: 46rem) {
   .nav ul { flex: 1; justify-content: space-between; margin-inline: -0.65rem; }
   .nav .nav-home { display: none; }
-  .story li, .tools dl div, .reps, .work article, .study section { grid-template-columns: minmax(0, 1fr); }
+  .story > li, .tools dl div, .reps, .work article, .study section { grid-template-columns: minmax(0, 1fr); }
   .study .problem { padding-inline: var(--space-3); }
   .sign { padding-inline: 0.75rem; }
   .nav li a { padding-inline: 0.4rem; font-size: 1rem; }

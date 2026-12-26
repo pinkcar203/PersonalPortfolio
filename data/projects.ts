@@ -16,11 +16,12 @@ export const projects: Project[] = [
     slug: "fitness-companion",
     title: "Fitness Companion",
     summary: "Records your workout, counts your reps and checks your form, all without leaving your phone.",
-    stack: ["React Native", "TypeScript", "ONNX Runtime", "MediaPipe Pose", "expo-sqlite", "Python", "Keras", "scikit-learn", "FFmpeg"],
+    stack: ["React Native", "TypeScript", "ONNX Runtime", "MediaPipe Pose", "TFLite", "expo-sqlite", "Python", "Keras", "scikit-learn", "FFmpeg"],
     about:
       "A cross-platform mobile app that records your workout, classifies the exercise, counts reps, and tells you whether your form is safe, all running entirely on your Android phone with zero cloud dependency. Built as a final-year capstone at NUS with a team of four.",
     role: "I owned the analytical engine and was responsible for integrating all four subsystems into a working product. My pipeline is the single service call that connects the vision models, the mobile UI, the database, and my own analysis code into one post-recording workflow.",
     built: [
+      "BiLSTM classifiers, deployed with TFLite, that recognise seven exercises from 78 pose features",
       "A five-stage TypeScript pipeline running on-device: pose validation, temporal smoothing, angle computation, state-machine rep counting, then ML form assessment",
       "Five exercise-specific form quality models (DNN for squat, SVM for bench press, curl, deadlift and lat pulldown) trained in Python and deployed on-device with ONNX Runtime",
       "Singleton session management for ONNX Runtime to prevent native memory exhaustion on mobile hardware",
@@ -33,7 +34,8 @@ export const projects: Project[] = [
       text: "I migrated the entire pipeline from a Python FastAPI server to on-device TypeScript between semesters, after a privacy analysis revealed that streaming pose landmarks over a network constitutes biometric data transmission. The algorithms transferred. The architecture didn’t. Every component was reimplemented from scratch in a different language, runtime and inference framework, with validated numerical equivalence to prevent training and serving skew.",
     },
     results: [
-      { value: "82.4%", label: "Average form classification accuracy, 89% on squat" },
+      { value: "95%", label: "Accuracy recognising which of 7 exercises you are doing" },
+      { value: "82.4%", label: "Average accuracy judging form across 5 exercises, 89% on squat" },
       { value: "200", label: "Independently recorded external test videos" },
       { value: "0", label: "Network calls. All inference runs on-device" },
     ],
