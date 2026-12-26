@@ -15,15 +15,16 @@ export const projects: Project[] = [
   {
     slug: "fitness-companion",
     title: "Fitness Companion",
-    summary: "Records your workout, counts your reps and checks your form, all without leaving your phone.",
-    stack: ["React Native", "TypeScript", "ONNX Runtime", "MediaPipe Pose", "TFLite", "expo-sqlite", "Python", "Keras", "scikit-learn", "FFmpeg"],
+    summary: "Records your workout, counts your reps and checks your form, all on your phone.",
+    stack: ["React Native", "TypeScript", "ONNX Runtime", "MediaPipe Pose", "TFLite", "expo-sqlite", "Python", "Keras", "scikit-learn", "FFmpeg", "Gemini"],
     about:
-      "A cross-platform mobile app that records your workout, classifies the exercise, counts reps, and tells you whether your form is safe, all running entirely on your Android phone with zero cloud dependency. Built as a final-year capstone at NUS with a team of four.",
+      "A cross-platform mobile app that records your workout, classifies the exercise, counts reps, and tells you whether your form is safe, all running on your Android phone with no server needed. If you want more coaching, there is an optional Gemini mode. Built as a final-year capstone at NUS with a team of four.",
     role: "I owned the analytical engine and was responsible for integrating all four subsystems into a working product. My pipeline is the single service call that connects the vision models, the mobile UI, the database, and my own analysis code into one post-recording workflow.",
     built: [
       "BiLSTM classifiers, deployed with TFLite, that recognise seven exercises from 78 pose features",
       "A five-stage TypeScript pipeline running on-device: pose validation, temporal smoothing, angle computation, state-machine rep counting, then ML form assessment",
       "Five exercise-specific form quality models (DNN for squat, SVM for bench press, curl, deadlift and lat pulldown) trained in Python and deployed on-device with ONNX Runtime",
+      "An optional coaching mode that uses Gemini with RAG for personalised feedback",
       "Singleton session management for ONNX Runtime to prevent native memory exhaustion on mobile hardware",
       "Five typed repository adapters providing the integration boundary between all subsystems through a shared SQLite database",
       "A background processing service that runs the complete pipeline with stage-level error handling and graceful degradation",
@@ -37,7 +38,7 @@ export const projects: Project[] = [
       { value: "95%", label: "Accuracy recognising which of 7 exercises you are doing" },
       { value: "82.4%", label: "Average accuracy judging form across 5 exercises, 89% on squat" },
       { value: "200", label: "Independently recorded external test videos" },
-      { value: "0", label: "Network calls. All inference runs on-device" },
+      { value: "0", label: "Servers needed to count reps or check form. Gemini coaching is optional" },
     ],
   },
   {
