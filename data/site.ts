@@ -6,9 +6,14 @@ export const links = {
 
 export const story = [
   {
-    when: "Since Jul 2025",
+    when: "Since Jul 2026",
+    title: "AI engineer",
+    text: "Building AI full time.",
+  },
+  {
+    when: "From Jul 2025",
     title: "AI products at Toku",
-    text: "Product associate, after starting as a product intern. I work on AI features and test automation for a cloud communications platform with speech-to-text, real-time transcription and conversation intelligence.",
+    text: "Started as a product intern and became a product associate that October. Worked on AI features and test automation for a cloud communications platform with speech-to-text, real-time transcription and conversation intelligence.",
   },
   {
     when: "Final-year capstone",

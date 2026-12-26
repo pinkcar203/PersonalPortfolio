@@ -430,7 +430,7 @@ export function createCity(o: CityOptions) {
   part(balloon, box, "#8E5A3A", [0, -5.3, 0], [1.1, 0.9, 1.1]);
   for (const x of [-0.45, 0.45]) for (const z of [-0.45, 0.45]) part(balloon, box, "#8E5A3A", [x, -4.5, z], [0.06, 1.1, 0.06]);
   treats.add(balloon);
-  spin.push((t) => balloon.position.set(33, 20 + (o.still ? 0 : Math.sin(t * 0.5) * 0.7), -42));
+  spin.push((t) => balloon.position.set(33, 24.5 + (o.still ? 0 : Math.sin(t * 0.5) * 0.7), -42));
   scene.add(only(treats, "day"));
 
   /* The walker: a small robot, deliberately without a face */
