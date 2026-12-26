@@ -4,6 +4,7 @@ export const links = {
   github: "https://github.com/pinkcar203",
 };
 
+/** `points` is an optional bullet list shown under the text. */
 type Chapter = { when: string; title: string; text: string; points?: string[] };
 
 export const story: Chapter[] = [
@@ -11,13 +12,6 @@ export const story: Chapter[] = [
     when: "Since Jul 2025",
     title: "AI engineer at Toku",
     text: "I build the speech and language AI behind a cloud communications platform. AI engineer since July 2026.",
-    points: [
-      "Took real-time call summaries and topic extraction from product spec to production.",
-      "Built the services that run speech-to-text and LLM inference, with Kafka for async processing and live dashboards for latency, errors and model quality.",
-      "Built fine-tuning and evaluation pipelines that check each new model against the one in production.",
-      "Made a self-repairing workflow that sorts through log anomalies, suggests likely causes and runs the right regression tests.",
-      "Raised automated test coverage from 5% to 55% in a month.",
-    ],
   },
   {
     when: "Jan to Jun 2025",
