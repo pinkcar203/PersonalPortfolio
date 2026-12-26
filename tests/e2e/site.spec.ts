@@ -44,6 +44,19 @@ for (const name of ["Story", "Projects", "Notes", "Contact"]) {
   });
 }
 
+test("the resting lens leaves the intro readable", async ({ page }) => {
+  await ready(page);
+  const gap = () =>
+    page.locator(".city").evaluate((e) => {
+      const css = (n: string) => parseFloat(getComputedStyle(e).getPropertyValue(n));
+      const p = e.querySelector<HTMLElement>(".city-copy p")!;
+      const r = css("--lens-r");
+      if (r < 50) return -1; // still opening
+      return Math.max(css("--lens-x") - r - (p.offsetLeft + p.offsetWidth), css("--lens-y") - r - (p.offsetTop + p.offsetHeight));
+    });
+  await expect.poll(gap).toBeGreaterThan(0);
+});
+
 test("the lens follows the mouse, and the switch opens it fully", async ({ page, isMobile }) => {
   await ready(page);
   if (!isMobile) {

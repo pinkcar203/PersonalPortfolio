@@ -22,6 +22,8 @@ export type CityOptions = {
   still: boolean;
   onZone: (id: string | null) => void;
   onMoved: () => void;
+  /** Right and bottom edge of the intro text, which the resting lens stays clear of. */
+  textEdge: () => { right: number; bottom: number };
   /** Called every frame with the lens circle in CSS pixels. */
   onLens: (x: number, y: number, r: number) => void;
   /** Called every frame with each label's position, or null when it is out of view. */
@@ -570,7 +572,9 @@ export function createCity(o: CityOptions) {
       const m = project(...MOON);
       const sway = o.still ? 0 : 1;
       const tx = Math.min(width * (width < 700 ? 0.72 : 0.86), Math.max(width * 0.14, m.front ? m.x : width * 0.7)) + Math.sin(t * 0.5) * width * 0.04 * sway;
-      const ty = Math.min(height * 0.55, Math.max(base * 0.9, m.front ? m.y : height * 0.3)) + Math.cos(t * 0.4) * height * 0.03 * sway;
+      let ty = Math.min(height * 0.55, Math.max(base * 0.9, m.front ? m.y : height * 0.3)) + Math.cos(t * 0.4) * height * 0.03 * sway;
+      const text = o.textEdge();
+      if (tx - base < text.right + 8) ty = Math.max(ty, text.bottom + base + 8);
       lens.x = damp(lens.x, tx, 3, dt);
       lens.y = damp(lens.y, ty, 3, dt);
     } else if (!lens.full) {

@@ -45,6 +45,10 @@ export function CityHero() {
             zoneNow.current = id;
             setZone(id);
           },
+          textEdge() {
+            const p = host.querySelector<HTMLElement>(".city-copy p")!;
+            return { right: p.offsetLeft + p.offsetWidth, bottom: p.offsetTop + p.offsetHeight };
+          },
           onMoved: () => setMoved(true),
           onLens(x, y, r) {
             host.style.setProperty("--lens-x", `${x}px`);
