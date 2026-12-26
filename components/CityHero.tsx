@@ -159,7 +159,7 @@ export function CityHero() {
       </div>
       <div className="city-copy city-copy-day" aria-hidden="true">
         <span className="city-name">Prithika</span>
-        <p>Off the clock, I lift weights and bake cookies for the office.</p>
+        <p>Off the clock, I love to travel, gym and bake.</p>
       </div>
 
       {state === "ready" && (

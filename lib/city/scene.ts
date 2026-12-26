@@ -402,6 +402,35 @@ export function createCity(o: CityOptions) {
       c.rotation.set(1.1, k * 0.4 + i, 0);
     });
   });
+
+  const paint = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, flatShading: true });
+  const part = (g: THREE.Group, geo: THREE.BufferGeometry, color: string, p: number[], s: number[] = [1, 1, 1]) => {
+    const m = new THREE.Mesh(geo, paint(color));
+    m.position.set(p[0], p[1], p[2]);
+    m.scale.set(s[0], s[1], s[2]);
+    g.add(m);
+  };
+  const plane = new THREE.Group();
+  part(plane, new THREE.CapsuleGeometry(0.62, 4.6, 4, 10).rotateZ(Math.PI / 2), "#FFFFFF", [0, 0, 0]);
+  part(plane, box, DAY.burgundy, [0.2, -0.1, 0], [1.3, 0.14, 7.4]);
+  part(plane, box, DAY.burgundy, [-2.6, 0.2, 0], [0.7, 0.12, 2.6]);
+  part(plane, box, DAY.butter, [-2.65, 0.95, 0], [0.8, 1.5, 0.14]);
+  treats.add(plane);
+  spin.push((t) => {
+    // Crosses the sky above the avenue, left to right.
+    const k = o.still ? 0.62 : ((t * 0.045 + 0.45) % 1);
+    plane.position.set(-75 + k * 150, 27 + Math.sin(k * Math.PI) * 3, -62);
+    plane.rotation.set(0.25, 0, 0.09 * Math.cos(k * Math.PI));
+  });
+  const balloon = new THREE.Group();
+  const gore = new THREE.SphereGeometry(3, 12, 9);
+  part(balloon, gore, "#8E2B42", [0, 0, 0], [1, 1.08, 1]);
+  part(balloon, new THREE.CylinderGeometry(3.04, 3.04, 0.9, 12), DAY.butter, [0, 0.1, 0]);
+  part(balloon, new THREE.CylinderGeometry(1.75, 0.6, 1.8, 12), "#8E2B42", [0, -3.2, 0]);
+  part(balloon, box, "#8E5A3A", [0, -5.3, 0], [1.1, 0.9, 1.1]);
+  for (const x of [-0.45, 0.45]) for (const z of [-0.45, 0.45]) part(balloon, box, "#8E5A3A", [x, -4.5, z], [0.06, 1.1, 0.06]);
+  treats.add(balloon);
+  spin.push((t) => balloon.position.set(33, 20 + (o.still ? 0 : Math.sin(t * 0.5) * 0.7), -42));
   scene.add(only(treats, "day"));
 
   /* The walker: a small robot, deliberately without a face */
