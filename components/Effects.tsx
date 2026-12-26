@@ -1,11 +1,57 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { paths } from "@/lib/icons";
 import { plain, reduced } from "@/lib/prefs";
 
+/** Windows further down launch as you reach them, and the project steps light up in order. */
+function useArrivals(path: string) {
+  useEffect(() => {
+    if (reduced()) return;
+    const flows = new IntersectionObserver(
+      (all) => all.forEach((e) => (e.target as HTMLElement).toggleAttribute("data-run", e.isIntersecting)),
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll(".flow").forEach((f) => flows.observe(f));
+
+    const waiting = [...document.querySelectorAll<HTMLElement>(".slot > .win")].filter((w) => w.getBoundingClientRect().top > innerHeight);
+    const launch = new IntersectionObserver(
+      (all) =>
+        all.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const win = e.target as HTMLElement;
+          launch.unobserve(win);
+          win.removeAttribute("data-waiting");
+          // Coming from below it launches; scrolled back up to, it is simply there.
+          if (e.boundingClientRect.top < 0 || plain()) return;
+          win.animate(
+            [
+              { scale: "0.82 0.5", opacity: 0 },
+              { opacity: 1, offset: 0.35 },
+              { scale: "1.012", offset: 0.72 },
+              { scale: "1", opacity: 1 },
+            ],
+            { duration: 380, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+          );
+        }),
+      { rootMargin: "0px 0px -14% 0px" },
+    );
+    waiting.forEach((w) => {
+      w.setAttribute("data-waiting", "");
+      launch.observe(w);
+    });
+    return () => {
+      flows.disconnect();
+      launch.disconnect();
+      waiting.forEach((w) => w.removeAttribute("data-waiting"));
+    };
+  }, [path]);
+}
+
 /** Page-wide touches: sparkles in the hero, buttons that lean toward the mouse, optional clicks. */
 export function Effects() {
+  useArrivals(usePathname());
   useEffect(() => {
     const calm = reduced();
     const pool: HTMLElement[] = [];

@@ -7,7 +7,7 @@ import { OsWindow } from "@/components/OsWindow";
 import { PixelIcon } from "@/components/PixelIcon";
 import { RepCounter } from "@/components/RepCounter";
 import { Scramble } from "@/components/Scramble";
-import { badges, now, offDuty, pitch, sections } from "@/data/desk";
+import { badges, fullName, now, offDuty, pitch, sections } from "@/data/desk";
 import { projects } from "@/data/projects";
 import { links, story, tools } from "@/data/site";
 
@@ -20,7 +20,7 @@ export default function Home() {
       <div className="sky">
       <div className="hero">
         <div className="hero-name">
-          <ChromeName>PRITHIKA</ChromeName>
+          <ChromeName>{fullName}</ChromeName>
           <p className="sticker burst" aria-hidden="true"><span>AI that just works</span></p>
         </div>
         <div className="hero-copy">
@@ -93,8 +93,8 @@ export default function Home() {
                 </p>
               </div>
               <ol className="flow" aria-label="How data moves through it">
-                {p.flow.map(([step, what]) => (
-                  <li key={step}><strong>{step}</strong> {what}</li>
+                {p.flow.map(([step, what], n) => (
+                  <li key={step} style={{ "--at": n } as React.CSSProperties}><strong>{step}</strong> {what}</li>
                 ))}
               </ol>
             </OsWindow>

@@ -9,6 +9,8 @@ export const sections: { id: string; label: string; file: string; icon: IconName
   { id: "contact", label: "Contact", file: "guestbook", icon: "book" },
 ];
 
+/** Each line break starts a new line of chrome. */
+export const fullName = "PRITHIKASHRI\nKANNAN";
 export const pitch = "AI engineer building things real people use.";
 export const now = "I build speech and language AI at Toku.";
 export const offDuty = "Off the clock, I love to travel, gym and bake.";

@@ -6,7 +6,7 @@ const calm = (page: Page) => page.emulateMedia({ reducedMotion: "reduce" });
 test("the hero says who, what and where within one screen", async ({ page }) => {
   await calm(page);
   await page.goto("");
-  await expect(page.getByRole("heading", { level: 1, name: "PRITHIKA" })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("heading", { level: 1, name: "PRITHIKASHRI KANNAN" })).toBeInViewport({ ratio: 1 });
   await expect(page.getByText("AI engineer building things real people use.")).toBeInViewport({ ratio: 1 });
   for (const name of ["See projects", "Live demo", "Contact"]) await expect(page.locator(".hero").getByRole("link", { name })).toBeInViewport({ ratio: 1 });
 });
@@ -35,7 +35,7 @@ test("the chrome lettering draws, and plain text stands in without it", async ({
   await other.goto("");
   await other.waitForLoadState("networkidle");
   await expect(other.locator(".chrome[data-ready]")).toHaveCount(0);
-  await expect(other.getByRole("heading", { level: 1, name: "PRITHIKA" })).toBeVisible();
+  await expect(other.getByRole("heading", { level: 1, name: "PRITHIKASHRI KANNAN" })).toBeVisible();
 });
 
 test("recruiter mode strips the effects, keeps the content and is remembered", async ({ page, isMobile }) => {
@@ -122,6 +122,25 @@ test("reduced motion stops the marquee, the sparkles and the boot", async ({ pag
   await page.waitForTimeout(500);
   expect(await page.locator(".marquee > div").evaluate((e) => e.style.transform)).toBe("");
   await expect(page.locator(".sparkles")).toHaveCount(0);
+});
+
+test("windows launch on arrival, and the project steps light up", async ({ page }) => {
+  await page.goto("");
+  const win = page.locator(".card .win").first();
+  await expect(win).toHaveAttribute("data-waiting", "");
+  await expect(win).toHaveCSS("opacity", "0");
+  await page.locator(".flow").first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(win).not.toHaveAttribute("data-waiting", "");
+  await expect(win).toHaveCSS("opacity", "1");
+  await expect(page.locator(".flow").first()).toHaveAttribute("data-run", "");
+});
+
+test("nothing below the fold stays hidden when a link jumps past it", async ({ page }) => {
+  await page.goto("#contact");
+  await expect(page.getByRole("button", { name: "Sign the guestbook" })).toBeVisible();
+  await expect(page.locator("#contact .win")).toHaveCSS("opacity", "1");
+  await page.locator("#story").evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator("#story .win")).toHaveCSS("opacity", "1");
 });
 
 test("the guestbook hands the message to email", async ({ page }) => {

@@ -144,8 +144,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 .hero { min-height: calc(100svh - var(--top) - var(--task)); max-width: 88rem; margin-inline: auto; padding: clamp(1.5rem, 4vh, 3rem) var(--gutter) var(--s5); display: grid; grid-template-columns: minmax(0, 1fr) 20rem; grid-template-rows: auto 1fr; gap: clamp(1rem, 4vh, 2.5rem) var(--s6); align-items: start; }
 .sky::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 288px; background: var(--dots); -webkit-mask: url("./dither.png") repeat-x bottom; mask: url("./dither.png") repeat-x bottom; }
 .hero-name { grid-column: 1 / -1; position: relative; width: fit-content; }
-.chrome { position: relative; width: fit-content; margin-left: -0.03em; font-size: min(18.6vw, 17.5rem, 40svh); line-height: 0.82; padding-top: 0.06em; letter-spacing: 0.005em; }
-.chrome span { display: block; background: linear-gradient(var(--paper), var(--accent) 46%, var(--panel) 50%, var(--highlight)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chrome { position: relative; width: fit-content; margin-left: -0.03em; font-size: min(calc((100vw - 2 * var(--gutter)) / 6.75), 12.25rem, 21svh); line-height: 0.82; padding-top: 0.06em; letter-spacing: 0.005em; }
+.chrome span { display: block; white-space: pre; background: linear-gradient(var(--paper), var(--accent) 46%, var(--panel) 50%, var(--highlight)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .chrome[data-ready] span { background: none; }
 .chrome canvas { position: absolute; pointer-events: none; }
 .pitch { font: 800 clamp(1.7rem, 3.4vw, 2.75rem)/1.08 var(--display); letter-spacing: -0.015em; max-width: 20ch; text-wrap: balance; }
@@ -157,7 +157,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 .icons a:hover span, .icons a:focus-visible span { background: var(--accent); color: var(--night); }
 .icons span { padding: 0 var(--s1); }
 .sticker { position: absolute; display: grid; place-items: center; text-align: center; color: var(--night); font: 800 1.15rem/1 var(--display); }
-.burst { right: -3.5rem; bottom: -3.25rem; z-index: 1; width: 8.5rem; height: 8.5rem; padding: 1.6rem; rotate: 12deg; background: var(--butter); clip-path: polygon(50% 0, 59% 12%, 71% 4%, 75% 18%, 90% 17%, 87% 31%, 100% 37%, 91% 48%, 99% 61%, 86% 66%, 88% 81%, 74% 80%, 69% 95%, 57% 86%, 46% 99%, 37% 87%, 23% 93%, 21% 78%, 6% 76%, 11% 62%, 0 53%, 11% 43%, 3% 30%, 18% 27%, 18% 12%, 33% 16%, 39% 3%); }
+.burst { left: 58%; bottom: -1.5rem; z-index: 1; width: 8.5rem; height: 8.5rem; padding: 1.6rem; rotate: 12deg; background: var(--butter); clip-path: polygon(50% 0, 59% 12%, 71% 4%, 75% 18%, 90% 17%, 87% 31%, 100% 37%, 91% 48%, 99% 61%, 86% 66%, 88% 81%, 74% 80%, 69% 95%, 57% 86%, 46% 99%, 37% 87%, 23% 93%, 21% 78%, 6% 76%, 11% 62%, 0 53%, 11% 43%, 3% 30%, 18% 27%, 18% 12%, 33% 16%, 39% 3%); }
+.slot-off { margin-top: calc(-0.82 * min(calc((100vw - 2 * var(--gutter)) / 6.75), 12.25rem, 21svh)); }
 .slot-off .body { padding: 0.75rem; }
 .slot-off p { margin-top: 0.75rem; padding-inline: var(--s1); }
 .screen { position: relative; display: grid; place-items: center; height: 10.5rem; overflow: clip; background: var(--sky); box-shadow: var(--sunk); }
@@ -213,6 +214,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 .flow { display: grid; gap: 1.25rem; }
 .flow li { position: relative; max-width: none; padding: 0.75rem var(--s3); background: var(--well); box-shadow: var(--sunk); }
 .flow li + li::before { content: ""; position: absolute; left: 1.5rem; bottom: 100%; width: 4px; height: 1.25rem; background: var(--link); }
+.flow li::after { content: ""; position: absolute; left: calc(1.5rem - 5px); bottom: calc(100% + 3px); width: 14px; height: 14px; background: var(--butter); box-shadow: 0 0 0 2px var(--night); opacity: 0; }
 .flow strong { display: block; font: 400 1rem/1.4 var(--pixel); color: var(--link); }
 
 /* Rep counter */
@@ -221,7 +223,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 .works { flex: none; width: 17rem; padding: 1.4rem 0.75rem 0.75rem; background: repeating-linear-gradient(-45deg, var(--butter) 0 0.75rem, var(--night) 0 1.5rem) top / 100% 0.75rem no-repeat, var(--butter); color: var(--night); font-weight: 600; line-height: 1.3; rotate: 2deg; }
 .reps { margin-top: var(--s4); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s4) var(--s5); align-items: end; }
 .arm svg { display: block; width: 100%; max-height: 24rem; background: var(--well); box-shadow: var(--sunk); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
-.arm svg:active { cursor: grabbing; }
 .arm path { fill: none; stroke-linecap: square; }
 .mount { stroke: var(--line); stroke-width: 20; }
 .limb { stroke: var(--raw); stroke-width: 24; }
@@ -327,6 +328,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .start:hover { background: var(--silver); }
   .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' shape-rendering='crispEdges' viewBox='0 0 12 16'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H7v2h1v2h1v1H6v-2H5v-2H4v1H3v1H2v1H0z' fill='%23120e24'/%3E%3Cpath d='M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v3h1v2H6v-2H5v-2H4v-1H3v1H2v1H1z' fill='%2367e8f9'/%3E%3C/svg%3E") 0 0, auto; }
   .hero p, .hero-copy > p { cursor: auto; }
+  .slot-story .body, .slot-tools .body, .card .body, .study .body { cursor: var(--cur-read), auto; }
+  .slot-demo .body, .arm svg { cursor: var(--cur-lift), grab; }
+  .slot-notes .body { cursor: var(--cur-write), auto; }
+  .slot-contact .body { cursor: var(--cur-post), auto; }
+  .slot-off .screen { cursor: var(--cur-bite), auto; }
+  .body :is(p, dd, li, label) { cursor: auto; }
+  .body :is(input:not([type="range"]), textarea) { cursor: text; }
+  :root[data-mode="recruiter"] :is(.body, .hero) { cursor: auto; }
 }
 @media (min-width: 64rem) and (pointer: fine) {
   :root:not([data-mode="recruiter"]) .slot:not([data-wide]) > .win > .bar { cursor: grab; touch-action: none; }
@@ -339,6 +348,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 @media (max-width: 78rem) {
   .task nav span { display: none; }
   .task nav .btn { width: 2.75rem; padding: 0; }
+}
+@media (max-width: 74rem) {
+  .burst { display: none; }
+  .icons { gap: 0; }
 }
 @media (max-width: 63.99rem) {
   .desk { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
@@ -353,8 +366,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 @media (max-width: 54rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero, .card .body, .reps, .study .body section { grid-template-columns: minmax(0, 1fr); }
-  .chrome { font-size: calc((100vw - 2 * var(--gutter)) / 4.45); }
-  .burst { display: none; }
+  .chrome { font-size: calc((100vw - 2 * var(--gutter)) / 6.75); }
+  .slot-off { margin-top: 0; }
   .icons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: -0.25rem; gap: 0 var(--s2); }
   .icons a { display: flex; align-items: center; min-height: 3rem; padding: var(--s1); font-size: min(1rem, 3.7vw); }
   .icons .px { width: 1.5rem; height: 1.5rem; }
@@ -381,6 +394,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .win { transition: box-shadow var(--fast) var(--out), scale var(--slow) var(--spring), opacity var(--fast) var(--out); }
   .slot > .win, .ask[open] { @starting-style { scale: 0.96; opacity: 0; } }
   .menu { transition: scale var(--fast) var(--out), opacity var(--fast) var(--out); @starting-style { scale: 0.96; opacity: 0; } }
+  .win[data-waiting] { opacity: 0; }
+  .win { transform-origin: 20% 0; }
+  .flow[data-run] li { animation: step 420ms var(--out) both; animation-delay: calc(var(--at) * 420ms + 250ms); }
+  .flow[data-run] strong { animation: step-name 420ms var(--out) both; animation-delay: calc(var(--at) * 420ms + 250ms); }
+  .flow[data-run] li + li::after { animation: carry 420ms var(--out) both; animation-delay: calc(var(--at) * 420ms); }
   [data-play] { animation: hop 380ms var(--spring); }
   [data-scene="plane"] [data-play] { animation: fly 380ms var(--out); }
   @supports (animation-timeline: view()) {
@@ -393,6 +411,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; }
 }
+@keyframes step { 35% { background: var(--highlight); color: var(--night); translate: 6px 0; } }
+@keyframes step-name { 35% { color: var(--night); } }
+@keyframes carry { from { opacity: 0; translate: 0 -1rem; } 15% { opacity: 1; } 85% { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 4px; } }
 @keyframes boot { to { visibility: hidden; } }
 @keyframes show { from { visibility: hidden; } }
 @keyframes hop { 0% { translate: 0 0; } 40% { translate: 0 -1.5rem; } }
@@ -400,6 +421,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 @keyframes lit { from { color: var(--link); } }
 
 /* Recruiter mode: the same page, plain. */
+:root[data-mode="recruiter"] .win[data-waiting] { opacity: 1; }
+:root[data-mode="recruiter"] .flow :is(li, strong) { animation: none; }
+:root[data-mode="recruiter"] .flow li::after { display: none; }
 :root[data-mode="recruiter"] {
   --raised: 0 0 0 1px var(--line);
   --sunk: 0 0 0 1px var(--line);
@@ -416,7 +440,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 :root[data-mode="recruiter"] .body { padding: 0; }
 :root[data-mode="recruiter"] .slot-notes .body { background: none; color: inherit; box-shadow: none; }
 :root[data-mode="recruiter"] .slot-notes a { color: var(--link); }
-:root[data-mode="recruiter"] .chrome { font-size: clamp(3rem, 9vw, 6.5rem); }
+:root[data-mode="recruiter"] .chrome { font-size: min(calc((100vw - 2 * var(--gutter)) / 6.75), 6rem); }
+:root[data-mode="recruiter"] .slot-off { margin-top: 0; }
 :root[data-mode="recruiter"] .chrome span { background: none; color: inherit; }
 :root[data-mode="recruiter"] .hero { min-height: 0; grid-template-columns: minmax(0, 1fr); padding-block: var(--s6) 0; cursor: auto; }
 :root[data-mode="recruiter"] .slot-off p { margin: 0; padding: 0; }

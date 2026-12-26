@@ -154,7 +154,7 @@ export function createChrome(canvas: HTMLCanvasElement, text: HTMLElement, word:
     const pad = font * 0.14;
     const cssW = text.offsetWidth + pad * 2;
     const cssH = text.offsetHeight + pad * 2;
-    const k = Math.min(2, 1000 / cssW);
+    const k = Math.min(2, 1300 / cssW);
     const w = Math.round(cssW * k);
     const h = Math.round(cssH * k);
     const flat = document.createElement("canvas");
@@ -165,10 +165,12 @@ export function createChrome(canvas: HTMLCanvasElement, text: HTMLElement, word:
     ctx.font = `${style.fontWeight} ${font}px ${style.fontFamily}`;
     ctx.letterSpacing = style.letterSpacing;
     ctx.textBaseline = "alphabetic";
+    const lines = word.split("\n");
+    const line = text.offsetHeight / lines.length;
     const m = ctx.measureText(word);
     // The browser centres the font's own ascent and descent inside the line box.
-    const base = pad + (text.offsetHeight + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
-    ctx.fillText(word, pad, base);
+    const base = pad + (line + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+    lines.forEach((l, i) => ctx.fillText(l, pad, base + i * line));
     const px = ctx.getImageData(0, 0, w, h).data;
     const inside = new Uint8Array(w * h);
     for (let i = 0; i < inside.length; i++) inside[i] = px[i * 4 + 3] > 127 ? 1 : 0;
