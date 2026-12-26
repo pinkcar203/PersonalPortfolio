@@ -1,44 +1,22 @@
-import type { Metadata } from "next";
-import { DM_Sans, JetBrains_Mono, Syne } from "next/font/google";
-import { Navbar } from "@/components/Navbar";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk, Unbounded } from "next/font/google";
+import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+const display = Unbounded({ variable: "--face-display", subsets: ["latin"], weight: ["600"] });
+const body = Schibsted_Grotesk({ variable: "--face-body", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
-  title: "Prithikashri Kannan",
-  description:
-    "Final-year NUS EE student building production AI systems. Portfolio of real projects with real users.",
+  title: { default: "Prithika, AI engineer", template: "%s, Prithika" },
+  description: "AI engineer building on-device models and LLM systems that real people use. Walk through a small 3D city to find my work.",
 };
+export const viewport: Viewport = { themeColor: "#120E24" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${syne.variable} ${jetbrainsMono.variable} scroll-smooth h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
-        <Navbar />
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <SiteNav />
         {children}
       </body>
     </html>

@@ -1,37 +1,67 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export const dynamicParams = false;
+export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((q) => q.slug === slug);
+  return { title: p?.title, description: p?.summary };
 }
 
-export default async function ProjectCaseStudyPage({ params }: Props) {
+export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
+  const i = projects.findIndex((q) => q.slug === slug);
+  if (i < 0) notFound();
+  const p = projects[i];
+  const next = projects[(i + 1) % projects.length];
 
   return (
-    <main className="mx-auto max-w-[1100px] px-6 py-24 md:px-10">
-      <p className="font-mono text-sm text-[color:var(--text-muted)]">
-        <Link
-          href="/#projects"
-          className="text-[color:var(--text-secondary)] hover:text-[color:var(--accent)]"
-        >
-          ← Projects
-        </Link>
-      </p>
-      <h1 className="font-heading mt-6 text-[clamp(2rem,4vw,2.75rem)] font-bold text-[color:var(--text-primary)]">
-        {project.title}
-      </h1>
-      <p className="mt-4 max-w-2xl font-sans text-[color:var(--text-secondary)]">
-        {project.tagline}
-      </p>
-      <p className="mt-10 text-sm text-[color:var(--text-muted)]">
-        Case study content coming soon.
-      </p>
+    <main id="main" className="wrap study">
+      <header>
+        <h1>{p.title}</h1>
+        <p className="intro">{p.summary}</p>
+        {p.repo && <a className="button" href={p.repo}>See the code</a>}
+      </header>
+      <dl className="results">
+        {p.results.map((r) => (
+          <div key={r.label}>
+            <dt>{r.label}</dt>
+            <dd>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <section>
+        <h2>What it is</h2>
+        <p>{p.about}</p>
+      </section>
+      {p.role && (
+        <section>
+          <h2>My role</h2>
+          <p>{p.role}</p>
+        </section>
+      )}
+      <section>
+        <h2>What I built</h2>
+        <ul>{p.built.map((b) => <li key={b}>{b}</li>)}</ul>
+      </section>
+      <section id="problem" className="problem">
+        <h2>{p.problem.title}</h2>
+        <p>{p.problem.text}</p>
+      </section>
+      <section>
+        <h2>Built with</h2>
+        <p>{p.stack.join(", ")}</p>
+      </section>
+      <nav aria-label="More projects">
+        <Link href="/#projects">All projects</Link>
+        <Link href={`/projects/${next.slug}/`}>Next: {next.title}</Link>
+      </nav>
     </main>
   );
 }
