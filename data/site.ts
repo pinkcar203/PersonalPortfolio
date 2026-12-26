@@ -21,7 +21,7 @@ export const story: Chapter[] = [
   {
     when: "May to Aug 2024",
     title: "Software engineering at i4 Tech",
-    text: "Built a manufacturing data simulator in Python that improved predictive analytics accuracy by 25%, and delivered Mendix apps to clients.",
+    text: "Built a manufacturing data simulator in Python that made predictive analytics more accurate, and delivered Mendix apps to clients.",
   },
   {
     when: "2022 to 2026",

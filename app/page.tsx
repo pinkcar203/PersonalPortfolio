@@ -57,9 +57,6 @@ export default function Home() {
               <p>{p.summary}</p>
               <p className="stack">{p.stack.slice(0, 5).join(", ")}</p>
             </div>
-            <p className="figure">
-              <strong>{p.results[0].value}</strong> {p.results[0].label}
-            </p>
           </article>
         ))}
       </section>

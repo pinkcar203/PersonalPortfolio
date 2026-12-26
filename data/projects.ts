@@ -7,7 +7,6 @@ export type Project = {
   role?: string;
   built: string[];
   problem: { title: string; note: string; text: string };
-  results: { value: string; label: string }[];
   repo?: string;
 };
 
@@ -34,12 +33,6 @@ export const projects: Project[] = [
       note: "Why I moved pose tracking off the server",
       text: "I migrated the entire pipeline from a Python FastAPI server to on-device TypeScript between semesters, after a privacy analysis revealed that streaming pose landmarks over a network constitutes biometric data transmission. The algorithms transferred. The architecture didn’t. Every component was reimplemented from scratch in a different language, runtime and inference framework, with validated numerical equivalence to prevent training and serving skew.",
     },
-    results: [
-      { value: "95%", label: "Accuracy recognising which of 7 exercises you are doing" },
-      { value: "82.4%", label: "Average accuracy judging form across 5 exercises, 89% on squat" },
-      { value: "200", label: "Independently recorded external test videos" },
-      { value: "0", label: "Servers needed to count reps or check form. Gemini coaching is optional" },
-    ],
   },
   {
     slug: "rec-system",
@@ -61,11 +54,5 @@ export const projects: Project[] = [
       note: "One LLM call, however long the list",
       text: "The LLM re-ranking layer sits after retrieval, not during it. The challenge was making Llama 3 re-order candidates semantically without blowing up latency. The solution was batching all top-N candidates into a single structured prompt and parsing the re-ranked order from the response, keeping the LLM call to one per request regardless of N.",
     },
-    results: [
-      { value: "<100ms", label: "Recommendation latency on a cache hit" },
-      { value: "1000+", label: "Concurrent users handled by the async pipeline" },
-      { value: "3", label: "Microservices that scale independently" },
-      { value: "21", label: "Automated unit and integration tests, all passing" },
-    ],
   },
 ];

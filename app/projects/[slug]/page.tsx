@@ -28,14 +28,6 @@ export default async function CaseStudy({ params }: Props) {
         <p className="intro">{p.summary}</p>
         {p.repo && <a className="button" href={p.repo}>See the code</a>}
       </header>
-      <dl className="results">
-        {p.results.map((r) => (
-          <div key={r.label}>
-            <dt>{r.label}</dt>
-            <dd>{r.value}</dd>
-          </div>
-        ))}
-      </dl>
       <section>
         <h2>What it is</h2>
         <p>{p.about}</p>
