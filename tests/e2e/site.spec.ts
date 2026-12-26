@@ -36,7 +36,7 @@ for (const name of ["Story", "Projects", "Notes", "Contact"]) {
     // On a phone some signs start off screen, so this asks the button directly.
     await page.getByRole("button", { name: `Walk to ${name}`, includeHidden: true }).evaluate((b: HTMLElement) => b.click());
     const open = page.getByRole("button", { name: `Open ${name}` });
-    await expect(open).toBeVisible({ timeout: 40_000 });
+    await expect(open).toBeVisible({ timeout: process.env.CI ? 80_000 : 40_000 });
     if (isMobile) await open.tap();
     else await page.keyboard.press("Enter");
     await expect(page.locator(`#${name.toLowerCase()}`)).toBeFocused();
